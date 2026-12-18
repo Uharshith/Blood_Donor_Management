@@ -78,6 +78,10 @@ public class DonorServlet extends HttpServlet {
                     req.setAttribute("editDonor", editDonor);
                     req.getRequestDispatcher("/edit-donor.jsp").forward(req, res);
                     break;
+                
+                case "/profile/edit":
+                    req.getRequestDispatcher("/Donor_edit.jsp").forward(req, res);   
+                    break;
 
                 case "/delete":
                     int deleteId = Integer.parseInt(req.getParameter("id"));
@@ -182,23 +186,15 @@ public class DonorServlet extends HttpServlet {
 
         Donor donor = new Donor();
         donor.setDonorId(currentUser.getDonorId());
-        donor.setFullName(req.getParameter("fullName"));
-        donor.setMobileNumber(req.getParameter("mobileNumber"));
         donor.setCity(req.getParameter("city"));
-
-        String lastDate = req.getParameter("lastDonationDate");
-        if (lastDate != null && !lastDate.trim().isEmpty()) {
-            donor.setLastDonationDate(Date.valueOf(lastDate));
-        }
-
         donor.setAvailability(req.getParameter("availability"));
-  
+
         try {
             donorService.updateDonorProfile(donor);
             res.sendRedirect(req.getContextPath() + "/donor/dashboard");
         } catch (DonorException e) {
             req.setAttribute("error", e.getMessage());
-            req.getRequestDispatcher("/donor-dashboard.jsp").forward(req, res);
+            req.getRequestDispatcher("/Donor_edit.jsp").forward(req, res);
         }
     }
 }

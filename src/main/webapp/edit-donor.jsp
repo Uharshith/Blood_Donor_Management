@@ -38,15 +38,14 @@
                 <label>Blood Group</label>
                 <select name="bloodGroup" required>
 					    <option value="">-- Select Blood Group --</option>
-					    <option value="A+" ${donor.bloodGroup == 'A+' ? 'selected' : ''}>A+</option>
-					    <option value="A-" ${donor.bloodGroup == 'A-' ? 'selected' : ''}>A-</option>
-					    <option value="B+" ${donor.bloodGroup == 'B+' ? 'selected' : ''}>B+</option>
-					    <option value="B-" ${donor.bloodGroup == 'B-' ? 'selected' : ''}>B-</option>
-					    <option value="O+" ${donor.bloodGroup == 'O+' ? 'selected' : ''}>O+</option>
-					    <option value="O-" ${donor.bloodGroup == 'O-' ? 'selected' : ''}>O-</option>
-					    <option value="AB+" ${donor.bloodGroup == 'AB+' ? 'selected' : ''}>AB+</option>
-					    <option value="AB-" ${donor.bloodGroup == 'AB-' ? 'selected' : ''}>AB-</option>
-				</select>
+                    <option value="A+" ${editDonor.bloodGroup == 'A+' ? 'selected' : ''}>A+</option>
+                    <option value="A-" ${editDonor.bloodGroup == 'A-' ? 'selected' : ''}>A-</option>
+                    <option value="B+" ${editDonor.bloodGroup == 'B+' ? 'selected' : ''}>B+</option>
+                    <option value="B-" ${editDonor.bloodGroup == 'B-' ? 'selected' : ''}>B-</option>
+                    <option value="O+" ${editDonor.bloodGroup == 'O+' ? 'selected' : ''}>O+</option>
+                    <option value="O-" ${editDonor.bloodGroup == 'O-' ? 'selected' : ''}>O-</option>
+                    <option value="AB+" ${editDonor.bloodGroup == 'AB+' ? 'selected' : ''}>AB+</option>
+                    <option value="AB-" ${editDonor.bloodGroup == 'AB-' ? 'selected' : ''}>AB-</option></select>
             </div>
             <div class="form-group">
                 <label>Mobile Number</label>

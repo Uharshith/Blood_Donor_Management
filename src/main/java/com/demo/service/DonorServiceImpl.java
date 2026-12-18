@@ -106,14 +106,11 @@ public class DonorServiceImpl implements DonorService {
         if (donor.getDonorId() <= 0) {
             throw new DonorException("Invalid donor ID.");
         }
-        if (donor.getFullName() == null || donor.getFullName().trim().isEmpty()) {
-            throw new DonorException("Full name is required.");
-        }
-        if (donor.getMobileNumber() == null || !donor.getMobileNumber().trim().matches(MOBILE_REGEX)) {
-            throw new DonorException("Enter a valid 10-digit Indian mobile number.");
-        }
         if (donor.getCity() == null || donor.getCity().trim().isEmpty()) {
             throw new DonorException("City is required.");
+        }
+        if (donor.getAvailability() == null || donor.getAvailability().trim().isEmpty()) {
+            throw new DonorException("Availability status is required.");
         }
         return donorDAO.updateDonorProfile(donor);
     }

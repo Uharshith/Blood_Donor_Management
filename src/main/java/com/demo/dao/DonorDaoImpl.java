@@ -161,17 +161,14 @@ public class DonorDaoImpl implements DonorDao {
 
     @Override
     public boolean updateDonorProfile(Donor donor) {
-        String sql = "UPDATE donors SET full_name = ?, mobile_number = ?, city = ?, "
-                   + "last_donation_date = ?, availability = ? WHERE donor_id = ?";
+        String sql = "UPDATE donors SET  city = ?, "
+                   + " availability = ? WHERE donor_id = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setString(1, donor.getFullName());
-            ps.setString(2, donor.getMobileNumber());
-            ps.setString(3, donor.getCity());
-            ps.setDate(4, donor.getLastDonationDate());
-            ps.setString(5, donor.getAvailability());
-            ps.setInt(6, donor.getDonorId());
+            
+            ps.setString(1, donor.getCity());
+            ps.setString(2, donor.getAvailability());
+            ps.setInt(3, donor.getDonorId());
 
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
